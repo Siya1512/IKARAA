@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+
+
+body {
+  font-family: 'Atyp Display', sans-serif;
+  
+}
+
+/* Headings and logo styling */
+h1, h2, h3, .logo {
+  font-family: 'Atyp Display', sans-serif;
+
+}
+
+/* Paragraphs and body text */
+p, span, li {
+  font-family: 'Atyp Display', sans-serif;
+ 
+}
+
+
+#page-transition-overlay {
+  position: fixed;
+  top: 0;
+  left: -100%; /* start outside from left */
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%); /* curved right edge */
+  transition: transform 0.7s ease; /* slide animation */
+}
+
+#page-transition-overlay.active {
+  transform: translateX(100%); /* slide fully into view */
+}
+
+
+
+
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 0.05; }
+  50% { transform: scale(1.5); opacity: 0.15; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
